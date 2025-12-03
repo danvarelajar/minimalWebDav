@@ -1,0 +1,12 @@
+services:
+  mcp-webdav-demo:
+    build: .
+    container_name: mcp-webdav-demo
+    ports:
+      - "18080:18080"
+    volumes:
+      - ./mcp_data:/data
+    environment:
+      - PORT=18080
+      - MCP_API_KEY=${MCP_API_KEY}
+    restart: unless-stopped
